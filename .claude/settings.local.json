@@ -64,7 +64,15 @@
       "Bash(gh.exe repo:*)",
       "Bash(git remote:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "Bash(npx vite:*)",
+      "Bash(gh.exe api:*)",
+      "Bash(gh repo:*)",
+      "Bash(npx gh-pages:*)",
+      "Bash(gh api:*)",
+      "Bash(rsync:*)"
     ]
   },
   "language": "zh-tw"

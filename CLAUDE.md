@@ -76,3 +76,33 @@ npm run build        # 建置至 build/ 資料夾
 
 - **Vercel**：`npm run build` 後部署 `build/` 資料夾（純前端，後端需另外部署）
 - **GitHub Pages**：參考 `README.md` 中的 `gh-pages` 流程
+
+## WSL 執行環境注意事項
+
+### 檔案系統效能警告
+
+本專案位於 `/mnt/c/`（Windows NTFS 掛載點），在 WSL 下操作時效能會顯著低於原生 Linux 路徑。
+
+| 路徑類型 | 範例 | 效能 |
+|----------|------|------|
+| Linux 原生（ext4） | `~/projects/...` | 快（建議） |
+| Windows 掛載（NTFS） | `/mnt/c/...` | 慢（當前位置） |
+
+**影響範圍**：`npm install`、`npm run dev`、`vite build`、`git` 操作都會比在 Linux 路徑下慢。
+
+### Claude 在此環境下的指引
+
+1. **執行耗時指令時給予預期說明**：`npm install` 或 `vite build` 因跨 OS 邊界，可能比預期慢，是正常現象，不需重試。
+
+2. **路徑建議**：若使用者遇到效能問題，建議將專案複製到 WSL Linux 路徑下開發：
+   ```bash
+   cp -r /mnt/c/MyCoding/... ~/projects/treasure_game
+   cd ~/projects/treasure_game
+   ```
+   從 Windows 存取 WSL 檔案可用 File Explorer 開啟 `\\wsl$\Ubuntu\home\belliwu\projects\`。
+
+3. **大小寫敏感**：Linux 檔案系統大小寫敏感（`App.tsx` ≠ `app.tsx`），Windows 則否。跨系統移動檔案時需注意。
+
+4. **不要用 `/mnt/c/` 路徑執行 git clone**：新 clone 的 repo 建議放在 `~/`，再用 `\\wsl$` 從 Windows 存取。
+
+5. **`node_modules/` 不跨系統使用**：在 `/mnt/c/` 下安裝的 `node_modules` 不應複製到 Linux 路徑使用，需重新 `npm install`。
